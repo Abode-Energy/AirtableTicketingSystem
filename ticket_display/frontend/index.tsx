@@ -83,12 +83,8 @@ function getLongText(record: any, fieldName: string): string {
     return '';
 }
 
+// Submitted time = when the ticket row was created. The Date Submitted field is date-only, so it has no time.
 function getTicketDate(ticket: any): Date {
-    if (hasField(ticket.parentTable, 'Date Submitted')) {
-        const value = ticket.getCellValue('Date Submitted') as string | undefined;
-        // Date-only values ("2026-11-06") parse as UTC midnight and can show as the day before; use local midnight.
-        if (value) return new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00` : value);
-    }
     return ticket.createdTime;
 }
 
@@ -419,6 +415,10 @@ function Dashboard({tickets, onSelectTicket, assigneeField, collaborators, respo
 
     const sortIndicator = (field: string) => sortField === field ? (sortDirection === 'asc' ? ' ↑' : ' ↓') : '';
 
+    // New tickets get their own section on top; everything else (Open, In Progress, Resolved, Closed) follows.
+    const newTickets = visibleTickets.filter(t => getStatus(t) === 'New');
+    const otherTickets = visibleTickets.filter(t => getStatus(t) !== 'New');
+
     const stats = {
         total: visibleTickets.length,
         open: visibleTickets.filter(t => getStatus(t) === 'Open').length,
@@ -525,7 +525,17 @@ function Dashboard({tickets, onSelectTicket, assigneeField, collaborators, respo
                 {visibleTickets.length === 0 && (
                     <p className="text-sm text-gray-600 dark:text-gray-400">No tickets match these filters.</p>
                 )}
-                {visibleTickets.length > 0 && (
+                {visibleTickets.length > 0 && [
+                    {title: 'New', emptyText: 'No new tickets.', list: newTickets},
+                    {title: 'Open and beyond', emptyText: 'No open tickets.', list: otherTickets},
+                ].map(section => (
+                <section key={section.title} className="mb-8">
+                    <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+                        {section.title} <span className="text-sm font-normal text-gray-500 dark:text-gray-400">({section.list.length})</span>
+                    </h2>
+                    {section.list.length === 0 ? (
+                        <p className="text-sm text-gray-600 dark:text-gray-400">{section.emptyText}</p>
+                    ) : (
                 <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
                     <table className="w-full table-fixed">
                         <thead className="bg-gray-100 dark:bg-gray-700">
@@ -540,7 +550,7 @@ function Dashboard({tickets, onSelectTicket, assigneeField, collaborators, respo
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                            {visibleTickets.map(ticket => (
+                            {section.list.map(ticket => (
                                 <tr
                                     key={ticket.id}
                                     onClick={() => onSelectTicket(ticket.id)}
@@ -578,7 +588,9 @@ function Dashboard({tickets, onSelectTicket, assigneeField, collaborators, respo
                         </tbody>
                     </table>
                 </div>
-                )}
+                    )}
+                </section>
+                ))}
             </div>
         </div>
     );
