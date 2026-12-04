@@ -128,13 +128,6 @@ A message shows Queued when it is Outbound and has no `Sent At`.
 3. If it cannot be restored, the email still exists in Outlook. Forward it to `it@` again and Ticket Creation will rebuild the ticket and its earlier messages from the conversation.
 4. Don't delete rows in bulk to clean up. Outbound rows with an empty Message ID will be sent.
 
-### Placeholders to fill in
-
-- **Escalation contact:** _TBD_
-- **n8n instance URL and owner:** _TBD_
-- **Airtable snapshots enabled and how often:** _TBD_
-- **Alerts or monitoring on n8n failures:** _TBD_
-
 ## Developer setup
 
 Prerequisites: Node.js 18+, npm, and access to the Airtable base.
