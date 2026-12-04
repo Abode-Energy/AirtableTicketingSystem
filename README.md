@@ -6,6 +6,7 @@ Two Airtable Interface Extensions that work off the same Tickets and Messages ta
 | --- | --- |
 | [`ticket_display`](ticket_display) | The support inbox: dashboard, search, per-ticket message thread, replies, drafts and attachments |
 | [`manager_overview`](manager_overview) | Read-only workload view by employee, for managers. Does not change records |
+| [`n8n`](n8n) | Documentation for the n8n workflows that turn Outlook email into tickets and send replies |
 
 ## Getting either one running
 
