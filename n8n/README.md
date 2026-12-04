@@ -16,8 +16,6 @@ These workflows run an email-based IT helpdesk. Email in Outlook becomes tickets
 | Ticket Creation | Published | Outlook inbox, Outlook Sent Items, test form | Logs emails and creates or updates tickets |
 | Send Outbound Reply | Not published | Every minute | Sends replies written in Airtable |
 | Compile Ticket Thread | Not published | New Ticket Messages row | Builds a readable thread on the ticket |
-| TEMP: Ticket backfill runner | Not published | Manual | Wipes the tables and rebuilds them from the last 7 days of email |
-| TEMP: Ticket backfill processor | Not published | Called by the runner | Processes one email at a time for the backfill |
 
 ## How the workflows fit together
 
@@ -100,28 +98,6 @@ Each time a message is added, it rebuilds the ticket's Full Message Thread field
 4. Write it to Tickets.Full Message Thread.
 
 **Status:** not published, and it probably needs its field names updated first.
-
-## 4. TEMP: Ticket backfill runner
-
-A one-off rebuild of the ticket system from recent email.
-
-**Trigger:** manual only.
-
-### Steps
-
-1. Delete every row in Ticket Messages, then every row in Tickets.
-2. Get the last 7 days of email from the inbox and Sent Items.
-3. Sort them oldest first and send them one at a time to the backfill processor, waiting for each to finish.
-
-> **Warning:** this deletes all ticket data. Only run it if you mean to rebuild from scratch.
-
-## 5. TEMP: Ticket backfill processor
-
-The same processing as Ticket Creation, run on one email at a time from the runner. It differs in three ways:
-
-- It doesn't mark emails as read.
-- It uses the runner's `backfillDirection` tag to decide whether an email is Inbound or Outbound.
-- It slows down attachment uploads (one every 400 ms) to stay within Airtable's rate limits.
 
 ## Notes for the ticket_display extension
 
