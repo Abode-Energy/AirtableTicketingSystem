@@ -6,7 +6,7 @@ These workflows run an email-based IT helpdesk. Email in Outlook becomes tickets
 
 **Airtable tables**
 
-- **Tickets**: one row per ticket (Ticket ID, Conversation ID, Issue Description, Submitted By, Status, Priority, Date Submitted, Full Message Thread)
+- **Tickets**: one row per ticket (Ticket ID, Conversation ID, Issue Description, Submitted By, Status, Priority, Date Submitted)
 - **Ticket Messages**: one row per email, linked to a ticket (Message ID, Ticket, From, To, CC, Subject, Message Body, Full Email, Direction, Sent At, Attachments, Draft)
 
 **Accounts used:** Airtable (OAuth2) and Microsoft Outlook (OAuth2)
@@ -15,7 +15,6 @@ These workflows run an email-based IT helpdesk. Email in Outlook becomes tickets
 | --- | --- | --- | --- |
 | Ticket Creation | Published | Outlook inbox, Outlook Sent Items, test form | Logs emails and creates or updates tickets |
 | Send Outbound Reply | Not published | Every minute | Sends replies written in Airtable |
-| Compile Ticket Thread | Not published | New Ticket Messages row | Builds a readable thread on the ticket |
 
 ## How the workflows fit together
 
@@ -23,8 +22,6 @@ These workflows run an email-based IT helpdesk. Email in Outlook becomes tickets
 Outlook inbox / Sent Items ──> Ticket Creation ──> Tickets + Ticket Messages
                                                           │
 Staff add an Outbound row in Airtable ──> Send Outbound Reply ──> Outlook (sent)
-                                                          │
-New Ticket Messages row ──> Compile Ticket Thread ──> Tickets.Full Message Thread
 ```
 
 ## 1. Ticket Creation
@@ -83,21 +80,6 @@ Sends replies that staff write as Outbound rows in Ticket Messages. This is what
 ### How to use it
 
 In Ticket Messages, add a row linked to the ticket. Set Direction = Outbound, fill in To and Message Body, and add CC or attachments if needed. Keep **Draft** checked until it's ready to send.
-
-## 3. Compile Ticket Thread
-
-Each time a message is added, it rebuilds the ticket's Full Message Thread field as one readable conversation (oldest first, with direction, date, from/to and subject).
-
-**Trigger:** checks for new Ticket Messages rows every minute, based on the CreatedAt field.
-
-### Steps
-
-1. Get the linked ticket.
-2. Get all of that ticket's messages, sorted by CreatedAt.
-3. Format them into one text block with dividers.
-4. Write it to Tickets.Full Message Thread.
-
-**Status:** not published, and it probably needs its field names updated first.
 
 ## Notes for the ticket_display extension
 

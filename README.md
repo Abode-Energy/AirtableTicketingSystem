@@ -101,7 +101,6 @@ A duplicate **ticket** usually means a customer started a fresh email instead of
 Other inconsistencies:
 
 - **Submitted By, Issue Description or Date Submitted look wrong.** For a new ticket these are rewritten from the earliest inbound email in the thread. If no inbound email existed, they come from the email that opened the ticket. Edit them by hand if needed.
-- **Full Message Thread is empty or stale.** The Compile Ticket Thread workflow is not published, so this field is not being updated. The `ticket_display` thread view does not depend on it.
 - **Status says Waiting on Customer but they replied.** The response state comes from the latest message by `Sent At`, or by created time for queued messages. Check that the customer's reply was logged in Ticket Messages as **Inbound**.
 - **A customer reply on a Resolved or Closed ticket isn't flagged.** These tickets are excluded from Needs Response. Reopen the ticket by hand when you see a late reply.
 
